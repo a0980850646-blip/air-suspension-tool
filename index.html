@@ -44,13 +44,13 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 <ul><li><a href="#stage">互動展示</a></li><li><a href="#parts">系統零件</a></li><li><a href="#flows">兩條流程</a></li><li><a href="#logic">工程邏輯</a></li></ul></div></nav>
 
 <style>
-#stage{padding-top:clamp(18px,3vw,32px)}
+#stage{padding-top:clamp(18px,3vw,32px);position:relative}
 .top h1{font-size:clamp(28px,4vw,44px);margin:0}
 .brand{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 16px;line-height:1}
 .brand .zh{font:900 clamp(28px,3.4vw,42px)/1.05 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.08em;background:linear-gradient(180deg,light-dark(#0b2545,#ffffff) 0%,light-dark(#24508a,#c9d6e6) 55%,light-dark(#0b2545,#8fa3bb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
 .brand .zh em{font-style:normal;margin:0 .06em;color:var(--blue);-webkit-text-fill-color:var(--blue)}
 .brand .sig{font:400 clamp(20px,2.4vw,30px)/1 "Mr Dafoe","Brush Script MT",cursive;color:var(--blue);transform:rotate(-7deg) translateY(-.1em);transform-origin:left bottom;text-shadow:0 0 12px #1f8bff66;white-space:nowrap;padding:0 .15em}.top p{margin:6px 0 14px}
-.scene{position:relative;aspect-ratio:1670/942;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:0 20px 50px #0b254522}
+.scene{position:relative;aspect-ratio:1670/1016;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:0 20px 50px #0b254522}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .scene text{font-family:"Noto Sans TC",sans-serif}
 .hot{cursor:pointer}.hot rect.f{fill:#fff;fill-opacity:.001;transition:fill-opacity .15s}.hot:hover rect.f{fill-opacity:.12}
@@ -61,7 +61,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 <section id="stage" class="band"><div class="wrap">
 <div class="top"><h1 class="brand"><span class="zh">氣壓避震<em>-</em>御料技研</span><span class="sig">Yuliao Giken</span></h1><p class="lead">直接點圖中手機的 Raise、Lower、Low／Standard／High，或用圖下方的控制列。看指令怎麼從手機傳到 ECU、電磁閥怎麼切換，再看空氣進出氣囊、車身升降。</p></div>
 <div class="pan" id="pan"><div class="scene" id="scene"><div class="loading" id="ld">載入展示圖…</div>
-<svg id="sv" viewBox="0 0 1670 942" role="img" aria-label="氣壓避震展示圖：氣壓系統、四輪氣囊、白色休旅車與手機遙控">
+<svg id="sv" viewBox="0 0 1670 1016" role="img" aria-label="氣壓避震展示圖：氣壓系統、四輪氣囊、白色休旅車與手機遙控">
  <defs>
   <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter><filter id="soft6" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
   <radialGradient id="gFar" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#16191d"/><stop offset=".75" stop-color="#101215"/><stop offset="1" stop-color="#15181c" stop-opacity="0"/></radialGradient>
@@ -69,6 +69,8 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
   <filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <radialGradient id="gSh"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
  </defs>
+ <g id="world">
+ <rect x="0" y="940" width="1670" height="80" fill="#0a1220"/>
  <image href="bg.jpg" width="1670" height="942"/>
  <!-- air springs -->
  <g id="springs">
@@ -120,6 +122,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
  <circle id="cGlow" cx="205" cy="240" r="62" fill="none" stroke="#f5a623" stroke-width="5" opacity="0"/>
  <!-- labels -->
  <g id="chips" font-size="20"></g>
+ <g id="hud"></g>
  <!-- phone overlay -->
  <g id="phone">
   <rect x="1477" y="684" width="148" height="22" rx="8" fill="#0d1a2b"/>
@@ -132,7 +135,9 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
   <g id="wifi" opacity="0"><circle cx="1604" cy="476" r="30" fill="none" stroke="#1f8bff" stroke-width="4"/><circle cx="1604" cy="476" r="52" fill="none" stroke="#1f8bff" stroke-width="3"/></g>
  </g>
  <rect id="hlBox" x="0" y="0" width="0" height="0" rx="14" fill="none" stroke="#ff3b6b" stroke-width="6" stroke-dasharray="14 8" class="hl" opacity="0"/>
+ </g>
 </svg></div></div>
+<svg class="mport" viewBox="0 0 1000 1276" role="img" aria-label="氣壓避震展示圖（直式排列）"><defs><clipPath id="mc0"><rect x="60" y="0" width="820" height="400" rx="18.0"/></clipPath><clipPath id="mc1"><rect x="880" y="0" width="680" height="390" rx="20.8"/></clipPath><clipPath id="mc2"><rect x="1450" y="450" width="200" height="450" rx="24.0"/></clipPath><clipPath id="mc3"><rect x="0" y="400" width="1440" height="505" rx="31.7"/></clipPath></defs><g transform="translate(-73.2 0.0) scale(1.2195)"><use href="#world" clip-path="url(#mc0)"/></g><g transform="translate(-932.8 500.0) scale(1.06)"><use href="#world" clip-path="url(#mc1)"/></g><g transform="translate(-515.1 86.9) scale(0.918)"><use href="#world" clip-path="url(#mc2)"/></g><g transform="translate(0.0 647.2) scale(0.6944)"><use href="#world" clip-path="url(#mc3)"/></g></svg>
 <p class="panhint">← 左右滑動，看完整系統圖 →</p>
 <p style="font-size:13px;color:var(--mute);margin:8px 2px 0">ECU、高度感應器（綠色）、排氣口是加在原圖上的示意。所有數值為教學模擬，不代表任何品牌或車款的實際規格。</p>
 
@@ -165,8 +170,9 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 .rd .sub{font-size:13px;color:var(--mute)}
 .tag{font-size:12px;padding:0 8px;border-radius:9px;background:var(--line);color:var(--ink);white-space:nowrap}
 .tag.in{background:var(--blue);color:#fff}.tag.out{background:#5fb4ff;color:#06203d}.tag.run{background:var(--amber);color:#2a1a00}
+.under{grid-template-columns:minmax(0,1fr)}.rdcard{display:none}
 @media(max-width:800px){.under{grid-template-columns:minmax(0,1fr)}}
-.panhint,.mbar{display:none}
+.panhint,.mbar,.mport{display:none}
 .rd .sub{display:block;margin-top:2px}
 @media(max-width:640px){
  nav ul{display:none}
@@ -174,9 +180,9 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
  .brand{flex-direction:column;align-items:flex-start;gap:2px}
  .brand .sig{transform:rotate(-5deg);margin:0 0 4px 6px}
  .top p{font-size:15px}
- .pan{overflow-x:auto;overscroll-behavior-x:contain;margin:0 -14px;padding:0 14px 6px;scrollbar-width:thin}
- .pan .scene{width:680px;max-width:none}
- .panhint{display:block;text-align:center;font-size:13px;color:var(--mute);margin:4px 0 0}
+ .pan{position:absolute;left:0;top:0;width:340px;height:192px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
+ .mport{display:block;width:100%;height:auto;margin-top:4px}
+ .rdcard{display:block}
  .ctl{display:grid;gap:12px;padding:14px}
  .grp{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px}
  .grp>span:first-child{grid-column:1/-1;margin:0}
@@ -202,7 +208,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 </div>
 <div class="under">
  <div class="card"><h3><span id="cmdT">動作步驟</span><small id="cmdS"></small></h3><ol class="steps" id="steps"></ol><p class="empty" id="emp">按 RAISE、LOWER 或車高按鈕，這裡會一步一步亮起來。</p></div>
- <div class="card">
+ <div class="card rdcard">
   <h3>系統數值 <small>全部為模擬值</small></h3>
   <div class="rd">
    <div><small>儲氣瓶壓力<span class="tag" id="tkTag">正常</span></small><b id="rTank">180</b> PSI</div>
@@ -309,6 +315,10 @@ $('chips').innerHTML=
  chip(462,4,260,'儲氣瓶','cTank')+chip(86,362,230,'空壓機','cComp')+chip(470,362,300,'電磁閥','cVal')+chip(6,494,232,'車身高度','cH',1)+
  `<text x="16" y="440" font-size="18" fill="#5b6676">外部空氣</text><text x="890" y="343" font-size="18" fill="#5b6676">排至大氣</text>`+
  W.map(k=>{const x=k[1]==='L'?1236:1509,y=k[0]==='F'?78:262;return `<text x="${x}" y="${y}" text-anchor="middle" font-size="18" fill="#0b2545" font-weight="700">${WN[k]}</text><text x="${x}" y="${y+24}" text-anchor="middle" font-size="17" fill="#1f6fd1" font-family="Saira,sans-serif" font-weight="700">${k}</text><text id="w${k}" x="${x}" y="${y+52}" text-anchor="middle" font-size="19" fill="#0b2545" font-family="Saira,sans-serif" font-weight="700"></text><text x="${x}" y="${y+72}" text-anchor="middle" font-size="14" fill="#5b6676" font-family="Saira,sans-serif">PSI</text>`}).join('');
+const HUDC=[['hTank','儲氣瓶','PSI'],['hComp','空壓機',''],['hH','車身高度','mm'],['hFL','左前 FL','PSI'],['hFR','右前 FR','PSI'],['hRL','左後 RL','PSI'],['hRR','右後 RR','PSI']];
+{const x0=22,tw=1626,g=8,cw=(tw-g*6)/7,y=953;
+$('hud').innerHTML=``+HUDC.map((c,i)=>{const x=x0+i*(cw+g);return `<g><rect x="${x}" y="${y}" width="${cw}" height="52" rx="11" fill="#13233d" stroke="#2d5b92" stroke-opacity=".6"/><text x="${x+12}" y="${y+20}" font-size="15" fill="#9fb4d0">${c[1]}</text><text id="${c[0]}v" x="${x+12}" y="${y+44}" font-size="22" font-weight="700" fill="#fff" font-family="Saira,'Noto Sans TC',sans-serif"></text><rect id="${c[0]}b" x="${x+cw-62}" y="${y+7}" width="52" height="20" rx="10" fill="#2a3a55"/><text id="${c[0]}t" x="${x+cw-36}" y="${y+22}" font-size="13" text-anchor="middle" fill="#dfe8f5"></text></g>`}).join('');}
+const hudSet=(id,v,unit,tag,cls)=>{$(id+'v').innerHTML=v+(unit?` <tspan font-size="14" font-weight="400" fill="#9fb4d0">${unit}</tspan>`:'');$(id+'t').textContent=tag;$(id+'b').setAttribute('fill',cls==='in'?'#1f8bff':cls==='out'?'#5fb4ff':cls==='run'?'#f5a623':'#2a3a55');$(id+'t').setAttribute('fill',cls==='out'||cls==='run'?'#0b1a2e':'#dfe8f5')};
 $('valveDots').innerHTML=W.map(k=>`<circle id="vd${k}" cx="${VD[k]}" cy="186" r="10" fill="#3a4658" stroke="#fff" stroke-width="2"/>`).join('');
 $('segS').innerHTML=PRE.map(p=>`<g class="hot" data-p="${p.h}" role="button" aria-label="${p.n}"><rect class="sg" x="${p.x}" y="804" width="${p.w}" height="32" rx="7" fill="#172537"/><text x="${p.x+p.w/2}" y="826" text-anchor="middle" font-size="${p.w>50?13:14}" fill="#fff" font-family="Saira,sans-serif" pointer-events="none">${p.n}</text></g>`).join('');
 
@@ -466,6 +476,10 @@ function frame(now){
   $('rComp').textContent=S.comp?'運轉中':'停止';$('rCompSub').textContent=S.comp?'補氣至 200 PSI':'儲氣瓶壓力足夠';
   { const mv=W.some(k=>S.w[k].v!=='closed'),up=W.some(k=>S.w[k].v==='in'),ht=$('hTag');
     ht.textContent=!mv?'維持':up?'升高中':'降低中';ht.className='tag'+(!mv?'':up?' in':' out'); }
+  hudSet('hTank',T,'PSI',S.comp?'補氣中':'正常',S.comp?'run':'');
+  hudSet('hComp',S.comp?'運轉中':'停止','',S.comp?'ON':'OFF',S.comp?'run':'');
+  {const mv=W.some(k=>S.w[k].v!=='closed'),up=W.some(k=>S.w[k].v==='in');hudSet('hH',Math.round(avg),'mm',!mv?'維持':up?'升高':'降低',!mv?'':up?'in':'out');}
+  W.forEach(k=>{const v=S.w[k].v;hudSet('h'+k,Math.round(psi(k)),'PSI',lbl[v],v==='closed'?'':v)});
   W.forEach(k=>{const p=Math.round(psi(k));$('p'+k+'v').textContent=p;$('w'+k).textContent=p;const t=$('v'+k+'t'),v=S.w[k].v;t.textContent=lbl[v];t.className='tag'+(v==='closed'?'':' '+v)});
   requestAnimationFrame(frame);
 }
