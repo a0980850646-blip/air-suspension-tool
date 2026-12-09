@@ -155,7 +155,9 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 .rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .rd div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
 .rd small{display:flex;justify-content:space-between;gap:4px;color:var(--mute);font-size:13px}
-.rd b{font:500 22px Saira,sans-serif}
+.rd b{font:500 22px Saira,"Noto Sans TC",sans-serif}
+.rd .wide{grid-column:1/-1}
+.rd .sub{font-size:13px;color:var(--mute)}
 .tag{font-size:12px;padding:0 8px;border-radius:9px;background:var(--line);color:var(--ink);white-space:nowrap}
 .tag.in{background:var(--blue);color:#fff}.tag.out{background:#5fb4ff;color:#06203d}.tag.run{background:var(--amber);color:#2a1a00}
 @media(max-width:800px){.under{grid-template-columns:minmax(0,1fr)}}
@@ -173,7 +175,8 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
   <h3>系統數值 <small>全部為模擬值</small></h3>
   <div class="rd">
    <div><small>儲氣瓶壓力<span class="tag" id="tkTag">正常</span></small><b id="rTank">180</b> PSI</div>
-   <div><small>空壓機<span class="tag" id="cpTag">停止</span></small><b id="rH">200</b> mm 車身高度</div>
+   <div><small>空壓機<span class="tag" id="cpTag">停止</span></small><b id="rComp">停止</b> <span id="rCompSub" class="sub"></span></div>
+   <div class="wide"><small>車身高度<span class="tag" id="hTag">維持</span></small><b id="rH">200</b> mm</div>
    <div><small>左前 FL<span class="tag" id="vFLt">關閉</span></small><b id="pFLv">105</b> PSI</div>
    <div><small>右前 FR<span class="tag" id="vFRt">關閉</span></small><b id="pFRv">105</b> PSI</div>
    <div><small>左後 RL<span class="tag" id="vRLt">關閉</span></small><b id="pRLv">105</b> PSI</div>
@@ -428,6 +431,9 @@ function frame(now){
   $('cVal').textContent=vin.length?vin.join(' ')+' 進氣':vout.length?vout.join(' ')+' 排氣':'全部關閉';
   const tt=$('tkTag');tt.textContent=S.comp?'補氣中':'正常';tt.className='tag'+(S.comp?' run':'');
   const ct=$('cpTag');ct.textContent=S.comp?'運轉中':'停止';ct.className='tag'+(S.comp?' run':'');
+  $('rComp').textContent=S.comp?'運轉中':'停止';$('rCompSub').textContent=S.comp?'補氣至 200 PSI':'儲氣瓶壓力足夠';
+  { const mv=W.some(k=>S.w[k].v!=='closed'),up=W.some(k=>S.w[k].v==='in'),ht=$('hTag');
+    ht.textContent=!mv?'維持':up?'升高中':'降低中';ht.className='tag'+(!mv?'':up?' in':' out'); }
   W.forEach(k=>{const p=Math.round(psi(k));$('p'+k+'v').textContent=p;$('w'+k).textContent=p;const t=$('v'+k+'t'),v=S.w[k].v;t.textContent=lbl[v];t.className='tag'+(v==='closed'?'':' '+v)});
   requestAnimationFrame(frame);
 }
