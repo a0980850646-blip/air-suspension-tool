@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>氣壓避震-御料研技</title>
+<title>氣壓避震-御料技研</title>
 <meta name="claude:search" content="汽車氣壓避震（空氣懸吊）互動教學網站。在一張白色休旅車與氣壓系統的展示圖上，點圖中手機的 Raise、Lower、Low／Standard／High，或用下方的四輪獨立控制與 AUTO LEVEL，觀察無線訊號傳到 ECU、電磁閥切換、藍色粒子氣流進出氣囊、氣囊伸縮與車身升降。白色與淺灰背景、科技藍，數值為模擬 PSI。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E6%B0%A3%E5%A3%93%E9%81%BF%E9%9C%87%E5%BE%A1%E6%96%99%E6%8A%80%E7%A0%94-&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 車廠技術訓練中心 — 精準、乾淨、每一步都看得懂
    IDEA: 使用者提供的展示圖本身就是儀表：圖裡的車、氣管、氣囊、手機都會動
@@ -40,7 +41,11 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 
 <style>
 #stage{padding-top:clamp(18px,3vw,32px)}
-.top h1{font-size:clamp(28px,4vw,44px);margin:0}.top p{margin:6px 0 14px}
+.top h1{font-size:clamp(28px,4vw,44px);margin:0}
+.brand{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 22px;line-height:1}
+.brand .zh{font:900 clamp(36px,5.2vw,60px)/1.05 "Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.08em;background:linear-gradient(180deg,light-dark(#0b2545,#ffffff) 0%,light-dark(#24508a,#c9d6e6) 55%,light-dark(#0b2545,#8fa3bb) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.brand .zh em{font-style:normal;margin:0 .06em;color:var(--blue);-webkit-text-fill-color:var(--blue)}
+.brand .sig{font:400 clamp(34px,4.6vw,58px)/1 "Mr Dafoe","Brush Script MT",cursive;color:var(--blue);transform:rotate(-7deg) translateY(-.1em);transform-origin:left bottom;text-shadow:0 0 18px #1f8bff66;white-space:nowrap;padding:0 .15em}.top p{margin:6px 0 14px}
 .scene{position:relative;aspect-ratio:1670/942;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:0 20px 50px #0b254522}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .scene text{font-family:"Noto Sans TC",sans-serif}
@@ -50,7 +55,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#5b6676;font-size:15px}
 </style>
 <section id="stage" class="band"><div class="wrap">
-<div class="top"><h1>氣壓避震-御料研技</h1><p class="lead">直接點圖中手機的 Raise、Lower、Low／Standard／High，或用圖下方的控制列。看指令怎麼從手機傳到 ECU、電磁閥怎麼切換，再看空氣進出氣囊、車身升降。</p></div>
+<div class="top"><h1 class="brand"><span class="zh">氣壓避震<em>-</em>御料技研</span><span class="sig">Yuliao Giken</span></h1><p class="lead">直接點圖中手機的 Raise、Lower、Low／Standard／High，或用圖下方的控制列。看指令怎麼從手機傳到 ECU、電磁閥怎麼切換，再看空氣進出氣囊、車身升降。</p></div>
 <div class="scene" id="scene"><div class="loading" id="ld">載入展示圖…</div>
 <svg id="sv" viewBox="0 0 1670 942" role="img" aria-label="氣壓避震展示圖：氣壓系統、四輪氣囊、白色休旅車與手機遙控">
  <defs>
