@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>氣壓避震互動教學</title>
+<meta name="claude:search" content="汽車氣壓避震（空氣懸吊）互動教學網站。在一張白色休旅車與氣壓系統的展示圖上，點圖中手機的 Raise、Lower、Low／Standard／High，或用下方的四輪獨立控制與 AUTO LEVEL，觀察無線訊號傳到 ECU、電磁閥切換、藍色粒子氣流進出氣囊、氣囊伸縮與車身升降。白色與淺灰背景、科技藍，數值為模擬 PSI。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 車廠技術訓練中心 — 精準、乾淨、每一步都看得懂
+   IDEA: 使用者提供的展示圖本身就是儀表：圖裡的車、氣管、氣囊、手機都會動
+   PICTURE: 原圖拆成背景／車身／輪胎／氣囊圖層，上面疊粒子氣流、ECU、無線訊號
+   COLOUR and TYPE: 白與淺灰底，深藍 #0b2545 與科技藍 #1f8bff；電子訊號琥珀、感應器綠；Saira 英數 + Noto Sans TC
+   LAYOUT: 導覽 → 展示圖（滿版）→ 控制列 → 步驟＋數值 → 零件 → 兩條流程 → 工程邏輯 */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0a1220);--bg2:light-dark(#ffffff,#111c2e);--ink:light-dark(#0f1a2a,#e6edf6);--mute:light-dark(#5b6676,#91a0b4);--line:light-dark(#d5dbe3,#24324a);--navy:#0b2545;--blue:#1f8bff;--glow:light-dark(#1f8bff30,#1f8bff55);--amber:#f5a623;--green:#1fbf75}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(4vw,14px)}.wrap{max-width:1280px;margin:0 auto}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}h2{font-size:clamp(26px,3.2vw,36px)}
+.en{font-family:Saira,sans-serif;font-variant-numeric:tabular-nums}.lead{color:var(--mute);max-width:70ch;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.logo{font:700 18px Saira,sans-serif;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+nav ul{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}nav a:hover{background:var(--glow)}
+</style>
+<nav><div class="wrap"><div class="logo"><i></i>AIR SUSPENSION</div>
+<ul><li><a href="#stage">互動展示</a></li><li><a href="#parts">系統零件</a></li><li><a href="#flows">兩條流程</a></li><li><a href="#logic">工程邏輯</a></li></ul></div></nav>
+
+<style>
+#stage{padding-top:clamp(18px,3vw,32px)}
+.top h1{font-size:clamp(28px,4vw,44px);margin:0}.top p{margin:6px 0 14px}
+.scene{position:relative;aspect-ratio:1670/942;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:0 20px 50px #0b254522}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene text{font-family:"Noto Sans TC",sans-serif}
+.hot{cursor:pointer}.hot rect.f{fill:#fff;fill-opacity:.001;transition:fill-opacity .15s}.hot:hover rect.f{fill-opacity:.12}
+.hot.lit rect.f{fill:#7cc4ff;fill-opacity:.35;stroke:#fff;stroke-width:3}
+.hl{animation:hl 1s ease-in-out infinite}@keyframes hl{50%{opacity:.25}}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#5b6676;font-size:15px}
+</style>
+<section id="stage" class="band"><div class="wrap">
+<div class="top"><h1>氣壓避震，一步一步看懂</h1><p class="lead">直接點圖中手機的 Raise、Lower、Low／Standard／High，或用圖下方的控制列。看指令怎麼從手機傳到 ECU、電磁閥怎麼切換，再看空氣進出氣囊、車身升降。</p></div>
+<div class="scene" id="scene"><div class="loading" id="ld">載入展示圖…</div>
+<svg id="sv" viewBox="0 0 1670 942" role="img" aria-label="氣壓避震展示圖：氣壓系統、四輪氣囊、白色休旅車與手機遙控">
+ <defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter><filter id="soft6" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <radialGradient id="gFar" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#16191d"/><stop offset=".75" stop-color="#101215"/><stop offset="1" stop-color="#15181c" stop-opacity="0"/></radialGradient>
+  <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="gl"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="gSh"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <image href="bg.jpg" width="1670" height="942"/>
+ <!-- air springs -->
+ <g id="springs">
+  <image id="iFL" href="sp_FL.webp" x="1268" y="28" width="84" height="164"/>
+  <image id="iFR" href="sp_FR.webp" x="1393" y="28" width="84" height="164"/>
+  <image id="iRL" href="sp_RL.webp" x="1268" y="212" width="84" height="166"/>
+  <image id="iRR" href="sp_RR.webp" x="1393" y="212" width="84" height="166"/>
+ </g>
+ <!-- height sensors (added: not in the original picture) -->
+ <g id="sens" stroke="#1fbf75" stroke-width="3"></g>
+ <!-- car -->
+ <ellipse cx="760" cy="880" rx="560" ry="26" fill="url(#gSh)"/>
+<linearGradient id="gUb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0f12"/><stop offset=".7" stop-color="#23272d"/><stop offset="1" stop-color="#3a3f46" stop-opacity=".6"/></linearGradient>
+ <radialGradient id="gWell" cx=".5" cy=".35" r=".65"><stop offset="0" stop-color="#15181c"/><stop offset=".7" stop-color="#0c0e10"/><stop offset="1" stop-color="#08090a"/></radialGradient>
+ <!-- wheel wells, same shape as each tyre -->
+ <ellipse cx="666" cy="744" rx="113" ry="129" transform="rotate(21.6 666 744)" fill="url(#gWell)"/>
+ <ellipse cx="1264" cy="706" rx="95" ry="113" transform="rotate(16.9 1264 706)" fill="url(#gWell)"/>
+ <image href="wheels.webp" x="150" y="360" width="1270" height="582"/>
+ <g id="body"><image href="body.webp" x="150" y="360" width="1270" height="582"/></g>
+ <!-- pipes for particles (invisible guides) -->
+ <g fill="none" stroke="none">
+  <path id="pIn" d="M70 405 Q190 405 205 300"/>
+  <path id="pCT" d="M182 250 H140 V140 Q140 132 148 132 H186"/>
+  <path id="pTM" d="M528 232 V152 Q528 147 535 147 H640 V182"/>
+  <path id="pEx" d="M705 262 V336 H880"/>
+  <path id="pFL" d="M762 288 H806 Q815 288 815 279 V219 Q815 210 824 210 H1005 Q1030 210 1030 185 V140 Q1030 115 1055 115 H1272"/>
+  <path id="pFR" d="M762 288 H806 Q815 288 815 279 V219 Q815 210 824 210 H1005 Q1030 210 1030 185 V140 Q1030 115 1055 115 H1250 V168 H1435 V152"/>
+  <path id="pRL" d="M762 288 H806 Q815 288 815 279 V219 Q815 210 824 210 H1005 Q1030 210 1030 235 V267 Q1030 292 1055 292 H1272"/>
+  <path id="pRR" d="M762 288 H806 Q815 288 815 279 V219 Q815 210 824 210 H1005 Q1030 210 1030 235 V267 Q1030 292 1055 292 H1250 V352 H1435 V338"/>
+  <path id="pRF" d="M1604 470 C1665 330 1640 8 1320 10 H1040 Q1012 10 1012 24"/>
+ </g>
+ <!-- electrical: ECU, wire, sensor bus -->
+ <path id="pWire" d="M935 100 V160 H812 V182" fill="none" stroke="#b08431" stroke-width="4" stroke-dasharray="7 7"/>
+ <path id="pBus" d="M1205 52 H1015 M1205 240 H1120 V80 H1015" fill="none" stroke="#2f8a62" stroke-width="3.5" stroke-dasharray="5 8"/>
+ <g id="ecu">
+  <line x1="1005" y1="40" x2="1005" y2="22" stroke="#0b2545" stroke-width="4"/><circle cx="1005" cy="20" r="5" fill="#0b2545"/>
+  <rect id="ecuBox" x="895" y="40" width="120" height="62" rx="10" fill="#0b2545" stroke="#2d5b92" stroke-width="3"/>
+  <text x="955" y="68" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" font-family="Saira,sans-serif">ECU</text>
+  <text x="955" y="92" font-size="16" fill="#b9cbe4" text-anchor="middle">控制器</text>
+  <circle id="led" cx="1002" cy="52" r="5" fill="#3a516f"/>
+ </g>
+ <g id="valveDots"></g>
+ <!-- arrows glow -->
+ <ellipse id="gUp" cx="93" cy="590" rx="44" ry="58" fill="#1f8bff" opacity="0" filter="url(#blur18)"/>
+ <ellipse id="gDn" cx="93" cy="696" rx="44" ry="58" fill="#1f8bff" opacity="0" filter="url(#blur18)"/>
+ <!-- particles -->
+ <g id="pts"></g>
+ <!-- compressor glow -->
+ <circle id="cGlow" cx="205" cy="240" r="62" fill="none" stroke="#f5a623" stroke-width="5" opacity="0"/>
+ <!-- labels -->
+ <g id="chips" font-size="20"></g>
+ <!-- phone overlay -->
+ <g id="phone">
+  <rect x="1477" y="684" width="148" height="22" rx="8" fill="#0d1a2b"/>
+  <rect x="1482" y="690" width="138" height="9" rx="4.5" fill="#22344f"/>
+  <rect id="rhBar" x="1482" y="690" width="70" height="9" rx="4.5" fill="#3fa4ff" filter="url(#gl)"/>
+  <g class="hot" id="hUp" role="button" aria-label="Raise"><rect class="f" x="1479" y="707" width="144" height="42" rx="14"/></g>
+  <g class="hot" id="hDn" role="button" aria-label="Lower"><rect class="f" x="1479" y="754" width="144" height="42" rx="14"/></g>
+  <rect x="1474" y="801" width="154" height="38" rx="9" fill="#0d1a2b"/>
+  <g id="segS"></g>
+  <g id="wifi" opacity="0"><circle cx="1604" cy="476" r="30" fill="none" stroke="#1f8bff" stroke-width="4"/><circle cx="1604" cy="476" r="52" fill="none" stroke="#1f8bff" stroke-width="3"/></g>
+ </g>
+ <rect id="hlBox" x="0" y="0" width="0" height="0" rx="14" fill="none" stroke="#ff3b6b" stroke-width="6" stroke-dasharray="14 8" class="hl" opacity="0"/>
+</svg></div>
+<p style="font-size:13px;color:var(--mute);margin:8px 2px 0">ECU、高度感應器（綠色）、排氣口是加在原圖上的示意。所有數值為教學模擬，不代表任何品牌或車款的實際規格。</p>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp>span{font:600 12px Saira,sans-serif;color:var(--mute);letter-spacing:.04em;margin-inline-end:2px}
+.ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:500 15px Saira,"Noto Sans TC",sans-serif}
+.ctl button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ctl .big{background:var(--navy);color:#fff;border-color:var(--navy);min-width:110px}
+.ctl .big.lit{background:var(--blue);box-shadow:0 0 16px #1f8bff99}
+.sw{width:54px;height:32px;padding:0!important;border-radius:16px!important;border:0!important;background:#9aa6b6!important;position:relative}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-pressed=true]{background:var(--green)!important}.sw[aria-pressed=true]::after{left:26px}
+.under{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.card h3{font-size:17px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card h3 small{font-weight:400;color:var(--mute);font-size:13px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.steps li{display:flex;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;color:var(--mute)}
+.steps li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 13px Saira,sans-serif;background:var(--line);color:var(--ink)}
+.steps li.done{color:var(--ink)}.steps li.done span{background:var(--navy);color:#fff}
+.steps li.now{background:var(--glow);color:var(--ink);font-weight:500}.steps li.now span{background:var(--blue);color:#fff}
+.empty{color:var(--mute);margin:0}
+.rd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rd div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.rd small{display:flex;justify-content:space-between;gap:4px;color:var(--mute);font-size:13px}
+.rd b{font:500 22px Saira,sans-serif}
+.tag{font-size:12px;padding:0 8px;border-radius:9px;background:var(--line);color:var(--ink);white-space:nowrap}
+.tag.in{background:var(--blue);color:#fff}.tag.out{background:#5fb4ff;color:#06203d}.tag.run{background:var(--amber);color:#2a1a00}
+@media(max-width:800px){.under{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="ctl">
+ <div class="grp"><button class="big" id="bUp">▲ RAISE</button><button class="big" id="bDn">▼ LOWER</button></div>
+ <div class="grp"><span>RIDE HEIGHT</span><span id="seg" style="display:contents"></span></div>
+ <div class="grp"><span>FOUR WHEEL</span><span id="fw" style="display:contents"></span></div>
+ <div class="grp"><span>AUTO LEVEL</span><button class="sw" id="swLv" aria-pressed="false" aria-label="AUTO LEVEL 自動水平"></button></div>
+ <div class="grp"><span>後車廂載重</span><span id="loads" style="display:contents"></span><button id="rst">重設</button></div>
+</div>
+<div class="under">
+ <div class="card"><h3><span id="cmdT">動作步驟</span><small id="cmdS"></small></h3><ol class="steps" id="steps"></ol><p class="empty" id="emp">按 RAISE、LOWER 或車高按鈕，這裡會一步一步亮起來。</p></div>
+ <div class="card">
+  <h3>系統數值 <small>全部為模擬值</small></h3>
+  <div class="rd">
+   <div><small>儲氣瓶壓力<span class="tag" id="tkTag">正常</span></small><b id="rTank">180</b> PSI</div>
+   <div><small>空壓機<span class="tag" id="cpTag">停止</span></small><b id="rH">200</b> mm 車身高度</div>
+   <div><small>左前 FL<span class="tag" id="vFLt">關閉</span></small><b id="pFLv">105</b> PSI</div>
+   <div><small>右前 FR<span class="tag" id="vFRt">關閉</span></small><b id="pFRv">105</b> PSI</div>
+   <div><small>左後 RL<span class="tag" id="vRLt">關閉</span></small><b id="pRLv">105</b> PSI</div>
+   <div><small>右後 RR<span class="tag" id="vRRt">關閉</span></small><b id="pRRv">105</b> PSI</div>
+  </div>
+ </div>
+</div>
+</div></section>
+
+<style>
+#parts{background:var(--bg2);border-block:1px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:18px}
+.part{text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .2s,box-shadow .2s}
+.part:hover,.part:focus-visible{border-color:var(--blue);box-shadow:0 0 0 3px var(--glow)}
+.part b{display:block;font-size:17px}.part .en{display:block;color:var(--blue);font-size:13px;font-weight:500;margin-bottom:6px}
+.part ul{margin:0;padding-inline-start:1.1em;color:var(--mute);font-size:15px}
+</style>
+<section id="parts" class="band"><div class="wrap">
+<h2>七個零件，各做什麼</h2>
+<p class="lead">點一張卡片，上方展示圖會標出這個零件的位置。</p>
+<div class="parts" id="partList"></div>
+</div></section>
+
+<style>
+.flows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.chain{display:flex;flex-direction:column;gap:0;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px}
+.chain h3{font-size:19px}
+.chain div{padding:10px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:500}
+.chain div small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.chain i{display:block;text-align:center;color:var(--blue);font-style:normal;line-height:1.6}
+.chain.e i{color:var(--amber)}
+.warn{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--glow);font-size:15px}
+@media(max-width:800px){.flows{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="flows" class="band"><div class="wrap">
+<h2>空氣走一條路，指令走另一條路</h2>
+<p class="lead">氣壓避震裡有兩條流程同時在跑：壓縮空氣在管路裡流動，電子指令在線路裡傳遞。兩條路在電磁閥交會。</p>
+<div class="flows">
+ <div class="chain"><h3>空氣傳輸流程</h3>
+  <div>外部空氣<small>經進氣濾網吸入</small></div><i>↓</i>
+  <div>空壓機 COMPRESSOR<small>把空氣壓縮</small></div><i>↓</i>
+  <div>儲氣瓶 AIR TANK<small>儲存壓縮空氣，升高時由這裡供氣</small></div><i>↓</i>
+  <div>電磁閥組 SOLENOID VALVE<small>決定哪一輪進氣或排氣</small></div><i>↓</i>
+  <div>四輪空氣彈簧 AIR SPRINGS<small>膨脹撐高車身；排氣時空氣排至大氣</small></div>
+  <p class="warn">空壓機負責製造壓縮空氣，儲氣瓶負責儲存。升降時通常由儲氣瓶供氣，不是空壓機直接推動氣囊。</p>
+ </div>
+ <div class="chain e"><h3>電子控制流程</h3>
+  <div>手機遙控器<small>使用者按下 RAISE、LOWER 等按鈕</small></div><i>↓</i>
+  <div>無線訊號 BLUETOOTH／Wi-Fi<small>把指令傳出去</small></div><i>↓</i>
+  <div>ECU 控制器<small>判斷模式、檢查儲氣瓶壓力、讀取高度感應器</small></div><i>↓</i>
+  <div>電磁閥組<small>依 ECU 的電子訊號開啟或關閉</small></div><i>↓</i>
+  <div>氣囊充氣或排氣 → 車身高度改變<small>高度感應器再回報給 ECU</small></div>
+  <p class="warn">手機不直接控制氣囊，而是透過 ECU 管理電磁閥。</p>
+ </div>
+</div>
+</div></section>
+
+<style>
+#logic{background:var(--bg2);border-top:1px solid var(--line)}
+.logic{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:18px 0 0;padding:0;list-style:none;counter-reset:l}
+.logic li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;position:relative}
+.logic li::before{counter-increment:l;content:counter(l);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:500 13px Saira,sans-serif}
+footer{padding:22px max(4vw,14px);color:var(--mute);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+</style>
+<section id="logic" class="band"><div class="wrap">
+<h2>九條工程邏輯</h2>
+<ol class="logic">
+ <li>空壓機負責壓縮空氣，不是直接控制車身高度。</li>
+ <li>儲氣瓶負責儲存壓縮空氣。</li>
+ <li>電磁閥負責控制進氣與排氣。</li>
+ <li>氣囊負責支撐車身。</li>
+ <li>避震器負責控制懸吊阻尼。</li>
+ <li>ECU 負責接收指令及控制電磁閥。</li>
+ <li>手機負責傳送操作指令。</li>
+ <li>排氣時，氣囊空氣經排氣通道排至大氣，不會回到儲氣瓶。</li>
+ <li>四輪可以依照控制系統設計獨立或同步控制。</li>
+</ol>
+</div></section>
+<footer>氣壓避震互動教學 · 展示車為通用休旅車造型，所有數值為模擬值，不代表任何品牌產品規格</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=['FL','FR','RL','RR'], WN={FL:'左前',FR:'右前',RL:'左後',RR:'右後'};
+const SPR={FL:[1310,192],FR:[1435,192],RL:[1310,378],RR:[1435,378]};
+const VD={FL:585,FR:620,RL:653,RR:683};
+const PRE=[{k:'LOW',n:'Low',h:165,x:1478,w:42},{k:'STANDARD',n:'Standard',h:200,x:1523,w:56},{k:'HIGH',n:'High',h:225,x:1582,w:44}];
+const LOADS=[0,150,300];
+const S={w:{},tank:180,comp:false,load:0,sag:0,level:false,sel:'ALL',cmd:null,idle:0};
+W.forEach(k=>S.w[k]={h:200,T:200,v:'closed'});
+const rearK=k=>k[0]==='R', clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sagOf=k=>rearK(k)?S.sag*0.07:-S.sag*0.012;
+const eff=k=>S.w[k].h-sagOf(k);
+const psi=k=>60+(S.w[k].h-150)*0.9+(rearK(k)?S.sag*0.12:S.sag*0.02);
+
+/* ---------- overlay labels ---------- */
+const chip=(x,y,w,lab,id,dark)=>`<g><rect x="${x}" y="${y}" width="${w}" height="38" rx="19" fill="${dark?'#0b2545':'#ffffff'}" fill-opacity=".92" stroke="#1f8bff" stroke-opacity=".5"/><text x="${x+16}" y="${y+26}" fill="${dark?'#cfe0f5':'#5b6676'}" font-size="18">${lab}</text><text id="${id}" x="${x+w-16}" y="${y+27}" text-anchor="end" fill="${dark?'#fff':'#0b2545'}" font-size="20" font-weight="700" font-family="Saira,sans-serif"></text></g>`;
+$('chips').innerHTML=
+ chip(462,4,260,'儲氣瓶','cTank')+chip(86,362,230,'空壓機','cComp')+chip(470,362,300,'電磁閥','cVal')+chip(6,494,232,'車身高度','cH',1)+
+ `<text x="16" y="440" font-size="18" fill="#5b6676">外部空氣</text><text x="890" y="343" font-size="18" fill="#5b6676">排至大氣</text>`+
+ W.map(k=>{const x=k[1]==='L'?1236:1509,y=k[0]==='F'?78:262;return `<text x="${x}" y="${y}" text-anchor="middle" font-size="18" fill="#0b2545" font-weight="700">${WN[k]}</text><text x="${x}" y="${y+24}" text-anchor="middle" font-size="17" fill="#1f6fd1" font-family="Saira,sans-serif" font-weight="700">${k}</text><text id="w${k}" x="${x}" y="${y+52}" text-anchor="middle" font-size="19" fill="#0b2545" font-family="Saira,sans-serif" font-weight="700"></text><text x="${x}" y="${y+72}" text-anchor="middle" font-size="14" fill="#5b6676" font-family="Saira,sans-serif">PSI</text>`}).join('');
+$('valveDots').innerHTML=W.map(k=>`<circle id="vd${k}" cx="${VD[k]}" cy="186" r="10" fill="#3a4658" stroke="#fff" stroke-width="2"/>`).join('');
+$('segS').innerHTML=PRE.map(p=>`<g class="hot" data-p="${p.h}" role="button" aria-label="${p.n}"><rect class="sg" x="${p.x}" y="804" width="${p.w}" height="32" rx="7" fill="#172537"/><text x="${p.x+p.w/2}" y="826" text-anchor="middle" font-size="${p.w>50?13:14}" fill="#fff" font-family="Saira,sans-serif" pointer-events="none">${p.n}</text></g>`).join('');
+
+/* ---------- particles ---------- */
+const P={};['pIn','pCT','pTM','pEx','pFL','pFR','pRL','pRR','pRF'].forEach(id=>{const el=$(id);P[id]={el,len:el.getTotalLength(),acc:0}});
+let parts=[];
+function emit(id,rev,dt,rate,kind){const p=P[id];p.acc+=dt*rate;while(p.acc>=1){p.acc--;parts.push({id,d:0,rev,kind})}}
+function stepParts(dt){
+  parts=parts.filter(q=>(q.d+=(q.kind==='rf'?520:230)*dt)<P[q.id].len);
+  $('pts').innerHTML=parts.map(q=>{const p=P[q.id],pt=p.el.getPointAtLength(q.rev?p.len-q.d:q.d);
+    return q.kind==='rf'?`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="6" fill="#fff" stroke="#1f8bff" stroke-width="3"/>`
+    :`<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="6.5" fill="${q.rev?'#8fd0ff':'#1f8bff'}" stroke="#fff" stroke-width="1.5" filter="url(#gl)"/>`}).join('');
+}
+
+/* ---------- steps / commands ---------- */
+const TXT={
+ RAISE:['手機按鈕亮起，顯示 RAISE','手機發送無線控制訊號至 ECU','ECU 接收指令，判斷儲氣瓶壓力是否足夠','電磁閥開啟對應輪位的進氣通道','儲氣瓶的壓縮空氣沿管路流向氣囊','氣囊逐漸膨脹，內部壓力上升','車身逐漸升高','到達目標高度，ECU 關閉進氣通道','車身維持設定高度'],
+ LOWER:['手機按鈕亮起，顯示 LOWER','手機發送無線控制訊號至 ECU','ECU 接收指令','電磁閥開啟對應輪位的排氣通道','氣囊空氣經排氣通道排至大氣','氣囊逐漸收縮','車身逐漸降低','到達目標高度，電磁閥關閉排氣通道','車身維持設定高度'],
+ LEVEL:['高度感應器偵測車身高度','ECU 接收高度訊號','比對預設目標高度','判斷需要補氣或排氣','控制電磁閥','調整氣囊','重新偵測高度','達到目標高度，停止調整']};
+const PLAN={RAISE:[[0,.7],[1,1.1],[2,'tank'],[3,.7],[[4,5,6],'flow'],[7,.8],[8,0]],LOWER:[[0,.7],[1,1.1],[2,.8],[3,.7],[[4,5,6],'flow'],[7,.8],[8,0]],
+ LEVEL:[[0,1],[1,.8],[2,.7],[3,.7],[4,.7],[5,'flow'],[6,.9],[7,0]]};
+const goalOf=k=>S.w[k].T+(S.level?sagOf(k):0);
+function start(kind,wheels,label,btn){
+  const c={kind,wheels,label,btn,ph:0,t:0,dir:{}};
+  wheels.forEach(k=>c.dir[k]=goalOf(k)>S.w[k].h?'in':'out');
+  W.forEach(k=>S.w[k].v='closed');S.cmd=c;renderSteps();
+}
+function renderSteps(){
+  const c=S.cmd;$('emp').hidden=!!c;if(!c){$('steps').innerHTML='';$('cmdT').textContent='動作步驟';$('cmdS').textContent='';return}
+  $('cmdT').textContent=c.kind==='LEVEL'?'AUTO LEVEL 自動水平':c.label;
+  $('cmdS').textContent=c.wheels.length===4?'四輪同步':c.wheels.map(k=>WN[k]+'輪').join('、');
+  const txt=TXT[c.kind].slice();if(c.kind!=='LEVEL')txt[0]=`手機按鈕亮起，顯示 ${c.btn}`;
+  if(c.kind!=='LEVEL'&&c.wheels.some(k=>c.dir[k]==='in')&&c.wheels.some(k=>c.dir[k]==='out'))txt[3]='電磁閥依各輪需要開啟進氣或排氣通道';
+  $('steps').innerHTML=txt.map((t,i)=>`<li><span>${i+1}</span>${t}</li>`).join('');markSteps();
+}
+function markSteps(){
+  const c=S.cmd;if(!c)return;const plan=PLAN[c.kind],cur=[].concat(plan[c.ph][0]),end=c.ph===plan.length-1;
+  [...$('steps').children].forEach((li,i)=>li.className=end?'done':cur.includes(i)?'now':i<Math.min(...cur)?'done':'');
+}
+function runCmd(dt){
+  const c=S.cmd;if(!c)return;const plan=PLAN[c.kind];if(c.ph>=plan.length-1)return;
+  const dur=plan[c.ph][1],flowIdx=plan.findIndex(p=>p[1]==='flow');c.t+=dt;let next=false;
+  if(c.ph===flowIdx-1)c.wheels.forEach(k=>S.w[k].v=c.dir[k]);
+  if(dur==='tank'){if(S.tank<120){S.comp=true;$('cmdS').textContent='儲氣瓶壓力不足，先啟動空壓機補氣'}else if(c.t>.8)next=true}
+  else if(dur==='flow'){
+    let done=true;
+    c.wheels.forEach(k=>{const w=S.w[k],d=goalOf(k)-w.h;
+      if(d>.4){if(S.tank>60){const r=Math.min(d,24*dt);w.h+=r;S.tank-=r*.28;w.v='in'}done=false}
+      else if(d<-.4){w.h-=Math.min(-d,28*dt);w.v='out';done=false}
+      else w.v='closed';});
+    if(done&&c.t>.4)next=true;
+  } else if(c.t>=dur)next=true;
+  if(next){c.ph++;c.t=0;if(c.ph>flowIdx)W.forEach(k=>S.w[k].v='closed');markSteps()}
+}
+
+/* ---------- controls ---------- */
+$('seg').innerHTML=PRE.map(p=>`<button data-p="${p.h}">${p.k}</button>`).join('');
+$('fw').innerHTML=['FL','FR','RL','RR','ALL'].map(k=>`<button data-w="${k}">${k}</button>`).join('');
+$('loads').innerHTML=LOADS.map(l=>`<button data-l="${l}">${l?'+'+l+' kg':'空車'}</button>`).join('');
+const selW=()=>S.sel==='ALL'?W.slice():[S.sel];
+function nudge(dir){
+  const ws=selW();ws.forEach(k=>S.w[k].T=clamp(S.w[k].T+dir*10,160,230));
+  start(dir>0?'RAISE':'LOWER',ws,dir>0?'RAISE 升高':'LOWER 降低',dir>0?'RAISE':'LOWER');syncUI();
+}
+function preset(h){
+  const p=PRE.find(x=>x.h===h);W.forEach(k=>S.w[k].T=h);
+  const up=W.filter(k=>goalOf(k)>S.w[k].h+.4).length,dn=W.filter(k=>goalOf(k)<S.w[k].h-.4).length;
+  start(up>=dn?'RAISE':'LOWER',W.slice(),p.k+' 車高',p.k);syncUI();
+}
+$('bUp').onclick=()=>nudge(1);$('bDn').onclick=()=>nudge(-1);$('hUp').onclick=()=>nudge(1);$('hDn').onclick=()=>nudge(-1);
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>preset(+b.dataset.p)));
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.w;syncUI()});
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.load=+b.dataset.l;syncUI()});
+$('swLv').onclick=()=>{S.level=!S.level;S.idle=1;syncUI()};
+$('rst').onclick=()=>{W.forEach(k=>Object.assign(S.w[k],{h:200,T:200,v:'closed'}));S.load=0;S.sag=0;S.tank=180;S.comp=false;S.cmd=null;parts=[];renderSteps();syncUI()};
+function syncUI(){
+  document.querySelectorAll('button[data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===S.sel));
+  document.querySelectorAll('button[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l===S.load));
+  const same=W.every(k=>S.w[k].T===S.w.FL.T),act=same?S.w.FL.T:0;
+  document.querySelectorAll('button[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===act));
+  document.querySelectorAll('g[data-p] .sg').forEach(r=>r.setAttribute('fill',+r.parentNode.dataset.p===act?'#1f8bff':'#172537'));
+  $('swLv').setAttribute('aria-pressed',S.level);
+}
+syncUI();renderSteps();
+document.querySelectorAll('#sv .hot').forEach(g=>{g.setAttribute('tabindex','0');g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})});
+
+/* ---------- parts → highlight ---------- */
+const HL={cComp:[90,150,190,165],cTank:[180,38,625,170],cMan:[560,172,165,100],mFL:[1200,26,345,352],mRL:[1282,140,58,56],mRR:[1340,40,70,330],cEcu:[885,10,140,100]};
+const PARTS=[
+ ['cComp','空壓機','AIR COMPRESSOR',['吸入外部空氣並壓縮','把壓縮空氣送進儲氣瓶','儲氣瓶低於設定值時由 ECU 啟動，補滿後停止']],
+ ['cTank','儲氣瓶','AIR TANK',['儲存壓縮空氣','車身升高時由這裡供氣','壓力不足時顯示補氣狀態']],
+ ['cMan','電磁閥組','SOLENOID VALVE MANIFOLD',['接收 ECU 的電子訊號','控制各輪氣囊進氣、排氣','可四輪獨立控制']],
+ ['mFL','空氣彈簧（氣囊）','AIR SPRING',['用壓縮空氣支撐車身','充氣膨脹、排氣收縮','改變懸吊支撐高度']],
+ ['mRL','避震器','DAMPER',['氣囊下方的銀色筒身','控制懸吊壓縮與回彈速度','抑制車身振動，與氣囊共同構成懸吊']],
+ ['mRR','高度感應器','HEIGHT SENSOR',['氣囊旁的綠色感應桿（示意）','偵測車身與懸吊高度','把高度回傳 ECU，作為自動水平依據']],
+ ['cEcu','ECU 電子控制器','ECU',['接收手機指令、判斷操作模式','控制電磁閥開關','讀取高度感應器，管理升降與自動水平']]];
+$('partList').innerHTML=PARTS.map((p,i)=>`<button class="part" data-i="${i}"><b>${p[1]}</b><span class="en">${p[2]}</span><ul>${p[3].map(t=>`<li>${t}</li>`).join('')}</ul></button>`).join('');
+let hlT;document.querySelectorAll('.part').forEach(b=>b.onclick=()=>{
+  const [x,y,w,h]=HL[PARTS[+b.dataset.i][0]],r=$('hlBox');
+  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('opacity',1);
+  $('scene').scrollIntoView({block:'center'});clearTimeout(hlT);hlT=setTimeout(()=>r.setAttribute('opacity',0),4000);});
+
+/* ---------- frame ---------- */
+const lbl={in:'進氣',out:'排氣',closed:'關閉'};
+let last=performance.now();
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  S.sag+=(S.load-S.sag)*Math.min(1,dt*2);
+  if(S.level&&(!S.cmd||S.cmd.ph>=PLAN[S.cmd.kind].length-1)){S.idle+=dt;
+    if(S.idle>.8){const need=W.filter(k=>Math.abs(eff(k)-S.w[k].T)>3);if(need.length){S.idle=0;start('LEVEL',need,'AUTO LEVEL','')}}}
+  runCmd(dt);
+  const c=S.cmd,plan=c&&PLAN[c.kind],cur=c?[].concat(plan[c.ph][0]):[],active=c&&c.ph<plan.length-1,isLv=c&&c.kind==='LEVEL',flowing=active&&plan[c.ph][1]==='flow';
+  if(S.tank<150)S.comp=true;if(S.tank>=200){S.tank=200;S.comp=false}
+  if(S.comp){S.tank+=14*dt;emit('pIn',0,dt,9);emit('pCT',0,dt,11)}
+  const anyIn=flowing&&W.some(k=>S.w[k].v==='in'),anyOut=flowing&&W.some(k=>S.w[k].v==='out');
+  if(anyIn)emit('pTM',0,dt,14);if(anyOut)emit('pEx',0,dt,14);
+  if(flowing)W.forEach(k=>{const v=S.w[k].v;if(v==='in')emit('p'+k,0,dt,9);if(v==='out')emit('p'+k,1,dt,9)});
+  const signal=active&&!isLv&&cur.includes(1);if(signal)emit('pRF',0,dt,10,'rf');
+  stepParts(dt);
+  // electronic cues
+  const ecu=active&&(isLv?cur.some(i=>i>=1&&i<=4):cur.includes(1)||cur.includes(2)),valveOn=active&&(isLv?cur.includes(4)||cur.includes(5):cur.some(i=>i>=3&&i<=6)),sense=active&&isLv&&(cur.includes(0)||cur.includes(6));
+  $('wifi').setAttribute('opacity',signal?(.3+.7*Math.abs(Math.sin(now/160))):0);
+  $('led').setAttribute('fill',ecu?(Math.sin(now/90)>0?'#5fd0ff':'#1f8bff'):'#3a516f');
+  $('ecuBox').setAttribute('stroke',ecu?'#5fd0ff':'#2d5b92');$('ecuBox').setAttribute('filter',ecu?'url(#gl)':'');
+  const wi=$('pWire');wi.setAttribute('stroke',valveOn?'#f5a623':'#b08431');wi.setAttribute('stroke-dashoffset',valveOn?(-now/25)%14:0);
+  const bus=$('pBus');bus.setAttribute('stroke',sense||S.level?'#1fbf75':'#2f8a62');bus.setAttribute('stroke-dashoffset',sense?(-now/22)%13:0);
+  const lit=active&&!isLv&&cur.includes(0);
+  $('hUp').classList.toggle('lit',!!(lit&&c.btn==='RAISE'));$('hDn').classList.toggle('lit',!!(lit&&c.btn==='LOWER'));
+  $('bUp').classList.toggle('lit',!!(lit&&c.btn==='RAISE'));$('bDn').classList.toggle('lit',!!(lit&&c.btn==='LOWER'));
+  document.querySelectorAll('g[data-p] .sg').forEach(r=>r.setAttribute('stroke',lit&&PRE.find(p=>p.h===+r.parentNode.dataset.p).k===c.btn?'#fff':'none'));
+  $('cGlow').setAttribute('opacity',S.comp?.35+.5*Math.abs(Math.sin(now/120)):0);
+  $('gUp').setAttribute('opacity',anyIn?.55+.35*Math.sin(now/150):0);$('gDn').setAttribute('opacity',anyOut?.55+.35*Math.sin(now/150):0);
+  // springs + sensors + valves
+  let sens='';
+  W.forEach(k=>{const v=S.w[k].v,[cx,by]=SPR[k],e=eff(k),sy=clamp(1+(e-200)*.003,.88,1.1),sx=clamp(1+(e-200)*.0015,.94,1.05);
+    const im=$('i'+k);im.setAttribute('transform',`translate(${cx} ${by}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(${-cx} ${-by})`);
+    im.style.filter=v==='in'?'drop-shadow(0 0 8px #1f8bff)':v==='out'?'drop-shadow(0 0 8px #8fd0ff)':'';
+    const top=by-150*sy+18,sc=sense?(Math.sin(now/110)>0?'#5ff0a8':'#1fbf75'):'#1fbf75';
+    const sxp=k[1]==='L'?cx+48:cx-48;sens+=`<line x1="${sxp}" y1="${top.toFixed(1)}" x2="${sxp}" y2="${by-12}"/><circle cx="${sxp}" cy="${top.toFixed(1)}" r="6" fill="${sc}" stroke="#fff" stroke-width="2"/>`;
+    $('vd'+k).setAttribute('fill',v==='in'?'#1f8bff':v==='out'?'#8fd0ff':'#3a4658');});
+  $('sens').innerHTML=sens;
+  // body pitch
+  const hf=eff('FL')*.65+eff('FR')*.35,hr=eff('RL')*.65+eff('RR')*.35,kp=d=>d*(d<0?1.05:.6),of=kp(hf-200),or=kp(hr-200),s=-(or-of)/(1263-678),ty=-of-s*678;
+  $('body').setAttribute('transform',`matrix(1 ${s.toFixed(5)} 0 1 0 ${ty.toFixed(2)})`);
+  // readouts
+  const avg=W.reduce((a,k)=>a+eff(k),0)/4,T=Math.round(S.tank);
+  $('rTank').textContent=T;$('cTank').textContent=T+' PSI';$('rH').textContent=Math.round(avg);$('cH').textContent=Math.round(avg)+' mm';
+  $('rhBar').setAttribute('width',(138*clamp((avg-160)/80,.05,1)).toFixed(1));
+  $('cComp').textContent=S.comp?'運轉補氣中':'停止';$('cComp').setAttribute('fill',S.comp?'#c77a00':'#0b2545');
+  const vin=W.filter(k=>S.w[k].v==='in'),vout=W.filter(k=>S.w[k].v==='out');
+  $('cVal').textContent=vin.length?vin.join(' ')+' 進氣':vout.length?vout.join(' ')+' 排氣':'全部關閉';
+  const tt=$('tkTag');tt.textContent=S.comp?'補氣中':'正常';tt.className='tag'+(S.comp?' run':'');
+  const ct=$('cpTag');ct.textContent=S.comp?'運轉中':'停止';ct.className='tag'+(S.comp?' run':'');
+  W.forEach(k=>{const p=Math.round(psi(k));$('p'+k+'v').textContent=p;$('w'+k).textContent=p;const t=$('v'+k+'t'),v=S.w[k].v;t.textContent=lbl[v];t.className='tag'+(v==='closed'?'':' '+v)});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const bgImg=new Image();bgImg.onload=()=>$('ld').remove();bgImg.src='bg.jpg';
+}
+</script>
+</body>
+</html>
