@@ -56,7 +56,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 </style>
 <section id="stage" class="band"><div class="wrap">
 <div class="top"><h1 class="brand"><span class="zh">氣壓避震<em>-</em>御料技研</span><span class="sig">Yuliao Giken</span></h1><p class="lead">直接點圖中手機的 Raise、Lower、Low／Standard／High，或用圖下方的控制列。看指令怎麼從手機傳到 ECU、電磁閥怎麼切換，再看空氣進出氣囊、車身升降。</p></div>
-<div class="scene" id="scene"><div class="loading" id="ld">載入展示圖…</div>
+<div class="pan" id="pan"><div class="scene" id="scene"><div class="loading" id="ld">載入展示圖…</div>
 <svg id="sv" viewBox="0 0 1670 942" role="img" aria-label="氣壓避震展示圖：氣壓系統、四輪氣囊、白色休旅車與手機遙控">
  <defs>
   <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter><filter id="soft6" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
@@ -128,7 +128,8 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
   <g id="wifi" opacity="0"><circle cx="1604" cy="476" r="30" fill="none" stroke="#1f8bff" stroke-width="4"/><circle cx="1604" cy="476" r="52" fill="none" stroke="#1f8bff" stroke-width="3"/></g>
  </g>
  <rect id="hlBox" x="0" y="0" width="0" height="0" rx="14" fill="none" stroke="#ff3b6b" stroke-width="6" stroke-dasharray="14 8" class="hl" opacity="0"/>
-</svg></div>
+</svg></div></div>
+<p class="panhint">← 左右滑動，看完整系統圖 →</p>
 <p style="font-size:13px;color:var(--mute);margin:8px 2px 0">ECU、高度感應器（綠色）、排氣口是加在原圖上的示意。所有數值為教學模擬，不代表任何品牌或車款的實際規格。</p>
 
 <style>
@@ -161,7 +162,33 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;f
 .tag{font-size:12px;padding:0 8px;border-radius:9px;background:var(--line);color:var(--ink);white-space:nowrap}
 .tag.in{background:var(--blue);color:#fff}.tag.out{background:#5fb4ff;color:#06203d}.tag.run{background:var(--amber);color:#2a1a00}
 @media(max-width:800px){.under{grid-template-columns:minmax(0,1fr)}}
+.panhint,.mbar{display:none}
+.rd .sub{display:block;margin-top:2px}
+@media(max-width:640px){
+ nav ul{display:none}
+ nav .wrap{padding:10px 16px}
+ .brand{flex-direction:column;align-items:flex-start;gap:2px}
+ .brand .sig{transform:rotate(-5deg);margin:0 0 4px 6px}
+ .top p{font-size:15px}
+ .pan{overflow-x:auto;overscroll-behavior-x:contain;margin:0 -14px;padding:0 14px 6px;scrollbar-width:thin}
+ .pan .scene{width:680px;max-width:none}
+ .panhint{display:block;text-align:center;font-size:13px;color:var(--mute);margin:4px 0 0}
+ .ctl{display:grid;gap:12px;padding:14px}
+ .grp{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:6px}
+ .grp>span:first-child{grid-column:1/-1;margin:0}
+ .grp>span[style*="contents"]{display:contents}
+ .ctl button{padding:0 4px;font-size:14px;min-width:0!important}
+ .ctl .grp:nth-child(1){--n:2}.ctl .grp:nth-child(2){--n:3}.ctl .grp:nth-child(3){--n:5}.ctl .grp:nth-child(4){display:flex;justify-content:space-between}.ctl .grp:nth-child(5){--n:4}
+ .mbar{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr 1fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .mbar button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font:600 14px Saira,"Noto Sans TC",sans-serif;padding:0}
+ .mbar .jsUp,.mbar .jsDn{background:var(--navy);color:#fff;border-color:var(--navy)}
+ .mbar .lit{background:var(--blue)!important;box-shadow:0 0 14px #1f8bff99}
+ .mbar button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+ body{padding-bottom:72px}
+ .card{padding:14px}
+}
 </style>
+<div class="mbar" aria-label="快速控制"><button class="jsUp">▲ RAISE</button><button class="jsDn">▼ LOWER</button><button data-p="165">LOW</button><button data-p="200">STD</button><button data-p="225">HIGH</button></div>
 <div class="ctl">
  <div class="grp"><button class="big" id="bUp">▲ RAISE</button><button class="big" id="bDn">▼ LOWER</button></div>
  <div class="grp"><span>RIDE HEIGHT</span><span id="seg" style="display:contents"></span></div>
@@ -347,7 +374,7 @@ function preset(h){
   const up=W.filter(k=>goalOf(k)>S.w[k].h+.4).length,dn=W.filter(k=>goalOf(k)<S.w[k].h-.4).length;
   start(up>=dn?'RAISE':'LOWER',W.slice(),p.k+' 車高',p.k);syncUI();
 }
-$('bUp').onclick=()=>nudge(1);$('bDn').onclick=()=>nudge(-1);$('hUp').onclick=()=>nudge(1);$('hDn').onclick=()=>nudge(-1);
+$('bUp').onclick=()=>nudge(1);$('bDn').onclick=()=>nudge(-1);document.querySelectorAll('.jsUp').forEach(b=>b.onclick=()=>nudge(1));document.querySelectorAll('.jsDn').forEach(b=>b.onclick=()=>nudge(-1));$('hUp').onclick=()=>nudge(1);$('hDn').onclick=()=>nudge(-1);
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>preset(+b.dataset.p)));
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.w;syncUI()});
 document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.load=+b.dataset.l;syncUI()});
@@ -407,6 +434,7 @@ function frame(now){
   const lit=active&&!isLv&&cur.includes(0);
   $('hUp').classList.toggle('lit',!!(lit&&c.btn==='RAISE'));$('hDn').classList.toggle('lit',!!(lit&&c.btn==='LOWER'));
   $('bUp').classList.toggle('lit',!!(lit&&c.btn==='RAISE'));$('bDn').classList.toggle('lit',!!(lit&&c.btn==='LOWER'));
+  document.querySelectorAll('.jsUp').forEach(b=>b.classList.toggle('lit',!!(lit&&c.btn==='RAISE')));document.querySelectorAll('.jsDn').forEach(b=>b.classList.toggle('lit',!!(lit&&c.btn==='LOWER')));
   document.querySelectorAll('g[data-p] .sg').forEach(r=>r.setAttribute('stroke',lit&&PRE.find(p=>p.h===+r.parentNode.dataset.p).k===c.btn?'#fff':'none'));
   $('cGlow').setAttribute('opacity',S.comp?.35+.5*Math.abs(Math.sin(now/120)):0);
   $('gUp').setAttribute('opacity',anyIn?.55+.35*Math.sin(now/150):0);$('gDn').setAttribute('opacity',anyOut?.55+.35*Math.sin(now/150):0);
